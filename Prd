@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutriverse — Product Requirements Document</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1a2e1a;
+  background: #f5f3ee;
+}
+
+.page {
+  max-width: 820px;
+  margin: 40px auto;
+  background: #ffffff;
+  border: 1px solid #dde8dd;
+  border-radius: 4px;
+}
+
+/* COVER */
+.cover {
+  background: #1a4a2e;
+  padding: 80px 72px 72px;
+  border-radius: 4px 4px 0 0;
+}
+.cover-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7ec89a;
+  margin-bottom: 24px;
+}
+.cover-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 58px;
+  color: #ffffff;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.cover-tagline {
+  font-size: 18px;
+  color: #a8d8b8;
+  font-style: italic;
+  margin-bottom: 48px;
+}
+.cover-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 56px;
+}
+.cover-tag {
+  display: inline-block;
+  padding: 5px 14px;
+  border: 1px solid rgba(168,216,184,0.4);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a8d8b8;
+}
+.cover-meta {
+  border-top: 1px solid rgba(168,216,184,0.2);
+  padding-top: 32px;
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.cover-meta-key {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(168,216,184,0.6);
+  margin-bottom: 3px;
+}
+.cover-meta-val {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+/* DISCLAIMER */
+.disclaimer {
+  background: #fffbf0;
+  border-left: 3px solid #c49a2a;
+  padding: 16px 24px;
+  font-size: 13px;
+  color: #6b520e;
+  line-height: 1.6;
+}
+
+/* BODY */
+.body { padding: 0 72px 80px; }
+
+/* TOC */
+.toc {
+  padding: 56px 0 48px;
+  border-bottom: 2px solid #1a4a2e;
+  margin-bottom: 64px;
+}
+.toc-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  color: #1a2e1a;
+  margin-bottom: 28px;
+}
+.toc-list { list-style: none; }
+.toc-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e8ede8;
+  font-size: 14px;
+}
+.toc-list li:last-child { border-bottom: none; }
+.toc-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: #4a9b6f;
+  min-width: 24px;
+  letter-spacing: 0.04em;
+}
+.toc-name {
+  flex: 1;
+  color: #1a2e1a;
+  font-weight: 500;
+}
+.toc-sub { font-size: 12px; color: #7a917a; }
+
+/* SECTION */
+.section { margin-bottom: 72px; }
+.section-header {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dde8dd;
+}
+.section-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4a9b6f;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 32px;
+  color: #1a2e1a;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+.section-intro {
+  font-size: 15px;
+  color: #4a5a4a;
+  max-width: 640px;
+  line-height: 1.7;
+}
+
+/* PULL QUOTE */
+.pull-quote {
+  border-left: 4px solid #1a4a2e;
+  padding: 18px 28px;
+  margin: 32px 0;
+  background: #f2f8f4;
+}
+.pull-quote p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-style: italic;
+  color: #1a4a2e;
+  line-height: 1.55;
+}
+
+/* HIGHLIGHT BOX */
+.hb {
+  border: 1px solid #c0ddc8;
+  border-radius: 3px;
+  padding: 22px 26px;
+  margin: 24px 0;
+  background: #f2f8f4;
+}
+.hb.warn { background: #fffbf0; border-color: #e0c870; }
+.hb.dark { background: #1a4a2e; border-color: #1a4a2e; }
+.hb-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a9b6f;
+  margin-bottom: 10px;
+}
+.hb.warn .hb-label { color: #b08a20; }
+.hb.dark .hb-label { color: #7ec89a; }
+.hb p { font-size: 14px; color: #2a3e2a; line-height: 1.65; }
+.hb.dark p { color: #c8e4d0; }
+
+/* STAT ROW */
+.stat-row {
+  display: flex;
+  gap: 1px;
+  background: #dde8dd;
+  border: 1px solid #dde8dd;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 28px 0;
+}
+.stat-item {
+  flex: 1;
+  background: #ffffff;
+  padding: 28px 20px 24px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 40px;
+  color: #1a4a2e;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.stat-label { font-size: 12px; color: #5a6e5a; line-height: 1.5; }
+
+/* PROSE */
+p {
+  font-size: 15px;
+  color: #2a3e2a;
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+/* LISTS */
+ul, ol { padding-left: 0; list-style: none; margin: 12px 0; }
+ul li, ol li {
+  font-size: 14px;
+  color: #2a3e2a;
+  line-height: 1.65;
+  padding: 5px 0 5px 22px;
+  position: relative;
+  border-bottom: 1px solid #f0f5f0;
+}
+ul li:last-child, ol li:last-child { border-bottom: none; }
+ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4a9b6f;
+}
+ol { counter-reset: item; }
+ol li { counter-increment: item; }
+ol li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4a9b6f;
+  background: none;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+}
+
+/* SUBHEADINGS */
+h3 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a4a2e;
+  margin: 32px 0 14px;
+}
+h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2e1a;
+  margin: 22px 0 10px;
+}
+
+/* TABLES */
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13.5px; }
+thead tr { background: #1a4a2e; }
+thead th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a8d8b8;
+}
+tbody tr { border-bottom: 1px solid #e8ede8; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:nth-child(even) { background: #f8fbf8; }
+tbody td {
+  padding: 12px 16px;
+  color: #2a3e2a;
+  vertical-align: top;
+  line-height: 1.55;
+}
+tbody td strong { color: #1a4a2e; font-weight: 600; }
+
+/* PERSONA */
+.persona {
+  border: 1px solid #dde8dd;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.persona-head {
+  background: #1a4a2e;
+  padding: 20px 24px;
+}
+.persona-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+.persona-role {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7ec89a;
+}
+.persona-demo {
+  font-size: 12px;
+  color: #a8d8b8;
+  margin-top: 6px;
+}
+.persona-body { border-top: 1px solid rgba(255,255,255,0.1); }
+.persona-row {
+  display: flex;
+  border-bottom: 1px solid #e8ede8;
+}
+.persona-row:last-child { border-bottom: none; }
+.persona-cell-label {
+  width: 160px;
+  min-width: 160px;
+  padding: 14px 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a9b6f;
+  background: #f8fbf8;
+  border-right: 1px solid #e8ede8;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 16px;
+}
+.persona-cell-text {
+  flex: 1;
+  padding: 14px 20px;
+  font-size: 13.5px;
+  color: #2a3e2a;
+  line-height: 1.6;
+}
+
+/* DISEASE */
+.disease {
+  border: 1px solid #dde8dd;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.disease-head {
+  background: #2a5a3e;
+  padding: 14px 24px;
+}
+.disease-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  color: #ffffff;
+}
+.disease-body { display: flex; }
+.disease-col {
+  flex: 1;
+  padding: 18px 22px;
+  border-right: 1px solid #e8ede8;
+}
+.disease-col:last-child { border-right: none; }
+.disease-col-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #4a9b6f;
+  margin-bottom: 10px;
+}
+.disease-col ul { margin: 0; }
+.disease-col ul li {
+  font-size: 13px;
+  border-bottom: none;
+  padding: 3px 0 3px 18px;
+}
+
+/* ALGO */
+.algo-step {
+  display: flex;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e8ede8;
+  align-items: flex-start;
+}
+.algo-step:last-child { border-bottom: none; }
+.algo-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1a4a2e;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.algo-title { font-weight: 600; font-size: 15px; color: #1a2e1a; margin-bottom: 4px; }
+.algo-desc { font-size: 13.5px; color: #4a5a4a; line-height: 1.65; margin: 0; }
+
+/* SIGNAL */
+.signal {
+  border: 1px solid #dde8dd;
+  border-radius: 3px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+  background: #fafcfa;
+}
+.signal-title { font-weight: 600; font-size: 14px; color: #1a4a2e; margin-bottom: 6px; }
+.signal-example { font-size: 13px; color: #5a6e5a; margin-bottom: 8px; line-height: 1.55; }
+.signal-action {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a4a2e;
+  background: #e8f4ec;
+  padding: 7px 12px;
+  border-radius: 2px;
+  border-left: 3px solid #4a9b6f;
+}
+
+/* PRICING */
+.pricing-row {
+  display: flex;
+  gap: 1px;
+  background: #dde8dd;
+  border: 1px solid #dde8dd;
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 24px 0;
+}
+.pricing-col { flex: 1; background: #ffffff; }
+.pricing-col.featured { background: #f2f8f4; }
+.pricing-head {
+  padding: 24px 22px 20px;
+  border-bottom: 1px solid #e8ede8;
+}
+.pricing-tier {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4a9b6f;
+  margin-bottom: 8px;
+}
+.pricing-price {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  color: #1a2e1a;
+  margin-bottom: 2px;
+}
+.pricing-period { font-size: 12px; color: #7a917a; }
+.pricing-list { padding: 16px 22px; list-style: none; margin: 0; }
+.pricing-list li {
+  font-size: 13px;
+  border-bottom: 1px solid #f0f5f0;
+  padding: 6px 0 6px 18px;
+  color: #2a3e2a;
+}
+.pricing-list li:last-child { border-bottom: none; }
+.pricing-list li::before { background: #4a9b6f; top: 13px; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid #dde8dd; margin: 56px 0; }
+
+/* FOOTER */
+.doc-footer {
+  background: #1a4a2e;
+  padding: 40px 72px;
+  border-radius: 0 0 4px 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  color: #ffffff;
+}
+.footer-tag { font-size: 12px; font-style: italic; color: #7ec89a; margin-top: 3px; }
+.footer-meta { text-align: right; font-size: 11px; color: #5a8a6a; line-height: 1.7; }
+
+/* PRINT */
+@media print {
+  body { background: white; font-size: 13px; }
+  .page { margin: 0; border: none; border-radius: 0; max-width: 100%; box-shadow: none; }
+  .section { page-break-inside: avoid; }
+  .persona, .disease { page-break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Product Requirements Document &nbsp;·&nbsp; Healthcare Section &nbsp;·&nbsp; May 2026</div>
+  <div class="cover-title">Nutriverse</div>
+  <div class="cover-tagline">Eat with intention. Heal with food.</div>
+  <div class="cover-tags">
+    <span class="cover-tag">Disease-First</span>
+    <span class="cover-tag">Adaptive AI</span>
+    <span class="cover-tag">Cultural Relevance</span>
+    <span class="cover-tag">Behavioural Learning</span>
+    <span class="cover-tag">Sustainable Outcomes</span>
+  </div>
+  <div class="cover-meta">
+    <div>
+      <div class="cover-meta-key">Version</div>
+      <div class="cover-meta-val">1.0 &mdash; Healthcare MVP</div>
+    </div>
+    <div>
+      <div class="cover-meta-key">Sections</div>
+      <div class="cover-meta-val">Healthcare &nbsp;·&nbsp; Fitness (future) &nbsp;·&nbsp; Cultural Recipes (future)</div>
+    </div>
+    <div>
+      <div class="cover-meta-key">Platform</div>
+      <div class="cover-meta-val">Mobile + Web</div>
+    </div>
+    <div>
+      <div class="cover-meta-key">Status</div>
+      <div class="cover-meta-val">Stakeholder Review</div>
+    </div>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <strong>Medical Disclaimer:</strong> Nutriverse provides diet and lifestyle guidance only. It is not a substitute for medical diagnosis, treatment, or medication. Users should always consult a qualified healthcare provider before making significant dietary changes.
+</div>
+
+<div class="body">
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-heading">Contents</div>
+  <ul class="toc-list">
+    <li><span class="toc-num">01</span><span class="toc-name">The Problem</span><span class="toc-sub">Why generic apps fail</span></li>
+    <li><span class="toc-num">02</span><span class="toc-name">Target Users and Personas</span><span class="toc-sub">Four user archetypes</span></li>
+    <li><span class="toc-num">03</span><span class="toc-name">Health Data Collection</span><span class="toc-sub">Five-phase onboarding questionnaire</span></li>
+    <li><span class="toc-num">04</span><span class="toc-name">Disease-Specific Flows</span><span class="toc-sub">Condition-based question branches</span></li>
+    <li><span class="toc-num">05</span><span class="toc-name">Personalized Diet Engine</span><span class="toc-sub">Algorithm logic and scoring weights</span></li>
+    <li><span class="toc-num">06</span><span class="toc-name">Meal Plan Output Structure</span><span class="toc-sub">What every user receives</span></li>
+    <li><span class="toc-num">07</span><span class="toc-name">Adaptive AI Learning</span><span class="toc-sub">Continuous signal capture and improvement</span></li>
+    <li><span class="toc-num">08</span><span class="toc-name">Health Transformation Tracking</span><span class="toc-sub">Progress metrics and the HTS score</span></li>
+    <li><span class="toc-num">09</span><span class="toc-name">Safety and Disclaimers</span><span class="toc-sub">Medical ethics and compliance rules</span></li>
+    <li><span class="toc-num">10</span><span class="toc-name">MVP vs Future Features</span><span class="toc-sub">Twelve-week roadmap</span></li>
+    <li><span class="toc-num">11</span><span class="toc-name">Monetization Strategy</span><span class="toc-sub">Freemium model and revenue streams</span></li>
+    <li><span class="toc-num">12</span><span class="toc-name">System Architecture</span><span class="toc-sub">Tech stack and integrations</span></li>
+  </ul>
+</div>
+
+
+<!-- 01 THE PROBLEM -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01 &mdash; The Problem</div>
+    <div class="section-title">Why Generic Diet Apps Fail</div>
+    <div class="section-intro">The market is saturated with nutrition apps that look good but deliver nothing genuinely personalised. The result is predictable: most users quit within a month, no healthier than when they started.</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-item">
+      <div class="stat-num">80%</div>
+      <div class="stat-label">abandon diet apps within 30 days</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">72%</div>
+      <div class="stat-label">of plans ignore medical conditions entirely</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3x</div>
+      <div class="stat-label">better outcomes from truly personalised plans</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0</div>
+      <div class="stat-label">apps that truly adapt to daily behaviour</div>
+    </div>
+  </div>
+
+  <h3>Root Causes</h3>
+  <ul>
+    <li>Generic calorie targets ignore individual metabolism and body composition</li>
+    <li>No disease-specific dietary rules applied &mdash; one plan fits all regardless of condition</li>
+    <li>Cultural and food preference blindness &mdash; Western defaults do not work for most users</li>
+    <li>Overwhelming onboarding asks everything at once, causing immediate drop-off</li>
+    <li>Static plans never adapt when a user skips meals, loses weight, or changes condition</li>
+    <li>Zero learning from meal ratings, skips, or health response signals</li>
+  </ul>
+
+  <div class="pull-quote">
+    <p>"The best diet is not the most nutritionally perfect one. It is the one the user can actually follow &mdash; consistently, sustainably, and without feeling restricted."</p>
+  </div>
+
+  <div class="hb dark">
+    <div class="hb-label">The Nutriverse Answer</div>
+    <p>A disease-first, adaptive nutrition platform that understands a user's body, culture, and daily life &mdash; and guides them toward lasting health through food. It learns continuously and never serves the same plan twice. Diet and lifestyle guidance only &mdash; not a medical treatment replacement.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- 02 PERSONAS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02 &mdash; Target Users</div>
+    <div class="section-title">User Personas and Motivations</div>
+    <div class="section-intro">Four distinct archetypes with unique pain points, goals, and expectations. Every product decision should be tested against at least one of these personas before it ships.</div>
+  </div>
+
+  <div class="persona">
+    <div class="persona-head">
+      <div class="persona-name">The Diagnosed</div>
+      <div class="persona-role">Lifestyle Disease Manager</div>
+      <div class="persona-demo">Riya, 34 &nbsp;&middot;&nbsp; Diabetes Type 2 &nbsp;&middot;&nbsp; Mumbai &nbsp;&middot;&nbsp; Office Manager</div>
+    </div>
+    <div class="persona-body">
+      <div class="persona-row">
+        <div class="persona-cell-label">Pain Points</div>
+        <div class="persona-cell-text">Confused by conflicting diet advice. Scared of blood sugar spikes. Feels restricted and anxious around food, especially at social occasions.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Goals</div>
+        <div class="persona-cell-text">Control blood sugar while still enjoying Indian food. Reduce medication dependency through diet. Feel calm, not panicked, around mealtimes.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Needs from App</div>
+        <div class="persona-cell-text">Disease-specific meal plans, low-GI recipes, medication timing awareness, and clear explanations of why each food is recommended or avoided.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="persona-head">
+      <div class="persona-name">The Preventer</div>
+      <div class="persona-role">Proactive Health Seeker</div>
+      <div class="persona-demo">Arjun, 28 &nbsp;&middot;&nbsp; Pre-diabetic risk &nbsp;&middot;&nbsp; Bangalore &nbsp;&middot;&nbsp; Software Engineer</div>
+    </div>
+    <div class="persona-body">
+      <div class="persona-row">
+        <div class="persona-cell-label">Pain Points</div>
+        <div class="persona-cell-text">Family history of diabetes worries him. No current symptoms but wants to act now, not later. Unsure which dietary advice to trust online.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Goals</div>
+        <div class="persona-cell-text">Prevent disease before it starts. Build sustainable eating habits. Improve energy and mental clarity during long work days.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Needs from App</div>
+        <div class="persona-cell-text">Risk-reduction meal plans, habit-building tools, and progress tracking without the feeling of managing a medical condition.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="persona-head">
+      <div class="persona-name">The Recoverer</div>
+      <div class="persona-role">Post-Illness Rebuilder</div>
+      <div class="persona-demo">Meera, 45 &nbsp;&middot;&nbsp; Post-surgery recovery &nbsp;&middot;&nbsp; Hyderabad &nbsp;&middot;&nbsp; Teacher</div>
+    </div>
+    <div class="persona-body">
+      <div class="persona-row">
+        <div class="persona-cell-label">Pain Points</div>
+        <div class="persona-cell-text">Lost significant weight and energy post-surgery. Unsure what is safe to eat. Afraid of setbacks from the wrong food choices during recovery.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Goals</div>
+        <div class="persona-cell-text">Rebuild strength through safe, gentle nutrition. Restore energy and immunity gradually. Feel supported rather than overwhelmed.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Needs from App</div>
+        <div class="persona-cell-text">Recovery-specific soft meal plans, nutrient-dense options, symptom tracking, and gentle encouragement built into the experience.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="persona">
+    <div class="persona-head">
+      <div class="persona-name">The Optimizer</div>
+      <div class="persona-role">General Wellness Seeker</div>
+      <div class="persona-demo">Karan, 31 &nbsp;&middot;&nbsp; Healthy &nbsp;&middot;&nbsp; Delhi &nbsp;&middot;&nbsp; Startup Founder</div>
+    </div>
+    <div class="persona-body">
+      <div class="persona-row">
+        <div class="persona-cell-label">Pain Points</div>
+        <div class="persona-cell-text">Wants better energy, clearer skin, and sharper performance. Current diet is inconsistent &mdash; eats well some days, badly on others with no system.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Goals</div>
+        <div class="persona-cell-text">Peak health through science-backed eating. Optimise cognition, sleep quality, and sustained energy throughout a demanding work schedule.</div>
+      </div>
+      <div class="persona-row">
+        <div class="persona-cell-label">Needs from App</div>
+        <div class="persona-cell-text">Macro tracking, smart meal suggestions, habit analytics, performance insights, and minimal friction in daily use.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- 03 ONBOARDING -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03 &mdash; Health Data Collection</div>
+    <div class="section-title">Five-Phase Onboarding Questionnaire</div>
+    <div class="section-intro">Questions are presented one at a time in a conversational flow. Later phases appear only based on earlier answers. No user is ever shown questions that are irrelevant to their situation.</div>
+  </div>
+
+  <div class="hb warn">
+    <div class="hb-label">Core UX Rule</div>
+    <p>Never show all questions at once. Branch dynamically based on what each user actually needs. The onboarding should feel like a doctor's consultation &mdash; not a government form. One question at a time, always.</p>
+  </div>
+
+  <h3>Phase A &mdash; Basic Profile</h3>
+  <ul>
+    <li>Age, gender, height, and current weight (BMI auto-calculated)</li>
+    <li>Target weight (optional)</li>
+    <li>Country and region</li>
+    <li>Work type: desk job / standing / physically active / athlete</li>
+    <li>Exercise frequency per week and workout type</li>
+    <li>Daily step count (optional)</li>
+    <li>Food preference: vegetarian / vegan / eggetarian / non-vegetarian / Jain</li>
+  </ul>
+
+  <h3>Phase B &mdash; Health Conditions</h3>
+  <p>Users select all conditions that apply. Each selection unlocks a dedicated follow-up branch. No user is ever shown a branch for a condition they did not select.</p>
+  <ul>
+    <li>Diabetes (Type 1 / Type 2 / Pre-diabetes)</li>
+    <li>PCOS / PCOD</li>
+    <li>Thyroid issues (hypo / hyper)</li>
+    <li>Hypertension</li>
+    <li>Heart disease</li>
+    <li>High cholesterol</li>
+    <li>Fatty liver</li>
+    <li>Kidney issues</li>
+    <li>Gut issues: IBS, acidity, bloating, constipation</li>
+    <li>Anemia</li>
+    <li>Vitamin deficiencies</li>
+    <li>Food allergies and intolerances</li>
+    <li>Pregnancy or breastfeeding</li>
+    <li>Past surgeries or chronic illness</li>
+    <li>None of the above</li>
+  </ul>
+
+  <h3>Phase C &mdash; Lifestyle</h3>
+  <ul>
+    <li>Sleep duration (hours per night) and quality (1 to 5)</li>
+    <li>Stress level (1 to 10)</li>
+    <li>Smoking habits and alcohol consumption frequency</li>
+    <li>Daily water intake in glasses</li>
+    <li>Hours sitting per day</li>
+  </ul>
+
+  <h3>Phase D &mdash; Diet Assessment</h3>
+  <ul>
+    <li>Current diet type and daily meal pattern</li>
+    <li>Snacking habits, sugar consumption, and fast food frequency</li>
+    <li>Food ordering habits on weekends and late-night eating patterns</li>
+    <li>Cooking skill level: beginner / intermediate / confident</li>
+    <li>Daily cooking time available: under 15 min / 15 to 30 min / 30+ min</li>
+    <li>Weekly food budget: economy / mid-range / flexible</li>
+    <li>Kitchen equipment available</li>
+  </ul>
+
+  <h3>Phase E &mdash; Goals</h3>
+  <ul>
+    <li>Weight loss, weight gain, or weight maintenance</li>
+    <li>Disease management</li>
+    <li>Improve energy levels, gut health, skin and hair</li>
+    <li>Better sleep quality</li>
+    <li>Reduce stress eating</li>
+    <li>Build sustainable long-term habits</li>
+    <li>General wellness</li>
+  </ul>
+</div>
+
+<hr class="divider">
+
+<!-- 04 DISEASE FLOWS -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04 &mdash; Disease-Specific Flows</div>
+    <div class="section-title">Condition-Based Question Branches</div>
+    <div class="section-intro">Each condition selected in Phase B unlocks a unique deep-dive branch. A diabetes user and a thyroid user see completely different onboarding paths &mdash; no overlap, no irrelevant questions.</div>
+  </div>
+
+  <div class="disease">
+    <div class="disease-head"><div class="disease-name">Diabetes</div></div>
+    <div class="disease-body">
+      <div class="disease-col">
+        <div class="disease-col-label">Goals</div>
+        <ul>
+          <li>Lower blood sugar</li>
+          <li>Reduce sugar spikes</li>
+          <li>Weight loss</li>
+          <li>Improve energy</li>
+        </ul>
+      </div>
+      <div class="disease-col">
+        <div class="disease-col-label">Follow-up Questions</div>
+        <ul>
+          <li>What is your HbA1c level? (optional)</li>
+          <li>How often do you experience sugar crashes?</li>
+          <li>What medications or insulin are you on?</li>
+          <li>Do you skip meals or eat late at night?</li>
+          <li>Do you experience cravings after meals?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="disease">
+    <div class="disease-head"><div class="disease-name">PCOS / PCOD</div></div>
+    <div class="disease-body">
+      <div class="disease-col">
+        <div class="disease-col-label">Goals</div>
+        <ul>
+          <li>Hormonal balance</li>
+          <li>Reduce cravings</li>
+          <li>Weight management</li>
+          <li>Regulate cycles</li>
+        </ul>
+      </div>
+      <div class="disease-col">
+        <div class="disease-col-label">Follow-up Questions</div>
+        <ul>
+          <li>How irregular are your periods?</li>
+          <li>Do you experience acne or hair fall?</li>
+          <li>How is your bloating and digestion?</li>
+          <li>Do you have late-night cravings?</li>
+          <li>How are your energy levels during the day?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="disease">
+    <div class="disease-head"><div class="disease-name">Hypertension</div></div>
+    <div class="disease-body">
+      <div class="disease-col">
+        <div class="disease-col-label">Goals</div>
+        <ul>
+          <li>Reduce blood pressure</li>
+          <li>Cut salt intake</li>
+          <li>Improve heart health</li>
+        </ul>
+      </div>
+      <div class="disease-col">
+        <div class="disease-col-label">Follow-up Questions</div>
+        <ul>
+          <li>How often do you eat packaged or processed food?</li>
+          <li>Do you add extra salt at the table?</li>
+          <li>What is your current stress level?</li>
+          <li>Are you on blood pressure medication?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="disease">
+    <div class="disease-head"><div class="disease-name">Thyroid</div></div>
+    <div class="disease-body">
+      <div class="disease-col">
+        <div class="disease-col-label">Goals</div>
+        <ul>
+          <li>Reduce fatigue</li>
+          <li>Support metabolism</li>
+          <li>Weight management</li>
+        </ul>
+      </div>
+      <div class="disease-col">
+        <div class="disease-col-label">Follow-up Questions</div>
+        <ul>
+          <li>Do you experience cold sensitivity?</li>
+          <li>Describe your fatigue patterns.</li>
+          <li>When do you take thyroid medication?</li>
+          <li>Is your diagnosis hypo- or hyper-thyroid?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="disease">
+    <div class="disease-head"><div class="disease-name">IBS and Digestive Disorders</div></div>
+    <div class="disease-body">
+      <div class="disease-col">
+        <div class="disease-col-label">Goals</div>
+        <ul>
+          <li>Reduce bloating</li>
+          <li>Improve gut comfort</li>
+          <li>Identify trigger foods</li>
+        </ul>
+      </div>
+      <div class="disease-col">
+        <div class="disease-col-label">Follow-up Questions</div>
+        <ul>
+          <li>Which symptoms apply: bloating, acidity, constipation, diarrhea?</li>
+          <li>Which foods trigger your symptoms?</li>
+          <li>How often do you experience discomfort after meals?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="hb">
+    <div class="hb-label">Also Covered</div>
+    <p>Kidney Disease, Fatty Liver, Obesity, Anemia, Vitamin Deficiencies, Pregnancy and Breastfeeding, Food Allergies &mdash; each with a dedicated question branch and condition-specific recipe ruleset.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- 05 DIET ENGINE -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05 &mdash; Personalized Diet Engine</div>
+    <div class="section-title">Algorithm Logic and Scoring</div>
+    <div class="section-intro">A seven-step sequential pipeline converts a user's complete profile into a ranked, personalised meal recommendation. Medical compliance is enforced at every step and cannot be overridden by any other factor.</div>
+  </div>
+
+  <div class="algo-step">
+    <div class="algo-num">1</div>
+    <div>
+      <div class="algo-title">Profile Ingestion</div>
+      <p class="algo-desc">Disease restrictions are applied first. Medical rules override all other filters. No diabetic-unfriendly food ever reaches a diabetic user's plan, regardless of their other preferences.</p>
+    </div>
+  </div>
+  <div class="algo-step">
+    <div class="algo-num">2</div>
+    <div>
+      <div class="algo-title">Macro Calculation</div>
+      <p class="algo-desc">Disease-adjusted daily calorie target computed. Macros &mdash; protein, carbohydrates, fat, and fibre &mdash; split based on condition-specific clinical guidelines and the user's stated goals.</p>
+    </div>
+  </div>
+  <div class="algo-step">
+    <div class="algo-num">3</div>
+    <div>
+      <div class="algo-title">Ingredient Filtering</div>
+      <p class="algo-desc">Allergens removed. Religious restrictions applied (Jain, halal, kosher). Cultural cuisine preference narrows the pool to recipes the user will actually want to cook and eat.</p>
+    </div>
+  </div>
+  <div class="algo-step">
+    <div class="algo-num">4</div>
+    <div>
+      <div class="algo-title">Candidate Pool</div>
+      <p class="algo-desc">Recipes matched against budget tier, available cook time, kitchen equipment on hand, and seasonal ingredient availability in the user's region.</p>
+    </div>
+  </div>
+  <div class="algo-step">
+    <div class="algo-num">5</div>
+    <div>
+      <div class="algo-title">AI Scoring</div>
+      <p class="algo-desc">Behavioural history, star ratings, skipped meals, and craving patterns rank the candidate pool. The model improves silently with every user interaction.</p>
+    </div>
+  </div>
+  <div class="algo-step">
+    <div class="algo-num">6</div>
+    <div>
+      <div class="algo-title">Meal Plan Assembly</div>
+      <p class="algo-desc">Daily plan constructed respecting meal timing, satiety distribution, and variety goals. Breakfast, lunch, dinner, and snacks balanced against the day's macro targets.</p>
+    </div>
+  </div>
+  <div class="algo-step">
+    <div class="algo-num">7</div>
+    <div>
+      <div class="algo-title">Substitution Engine</div>
+      <p class="algo-desc">Healthier ingredient swaps suggested automatically when an ingredient is unavailable or disliked. Pantry-aware mode generates meals from ingredients the user already has at home.</p>
+    </div>
+  </div>
+
+  <h3>Personalisation Score Weights</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Factor</th>
+        <th>Weight</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Medical Compliance</strong></td><td>30%</td><td>Safety and clinical appropriateness always rank first</td></tr>
+      <tr><td><strong>Rating History</strong></td><td>20%</td><td>What the user has enjoyed and rejected in the past</td></tr>
+      <tr><td><strong>Cultural Fit</strong></td><td>15%</td><td>Cuisine type, regional familiarity, and food language</td></tr>
+      <tr><td><strong>Nutritional Targets</strong></td><td>15%</td><td>How closely a recipe hits the day's macro requirements</td></tr>
+      <tr><td><strong>Cooking Feasibility</strong></td><td>10%</td><td>Cook time, skill level, and equipment available</td></tr>
+      <tr><td><strong>Behavioural Pattern</strong></td><td>10%</td><td>Skips, craving times, ordering habits, and meal timing</td></tr>
+    </tbody>
+  </table>
+
+  <div class="hb">
+    <div class="hb-label">Core Design Principles</div>
+    <p>Disease-first &mdash; medical rules override everything. Ask only what is relevant &mdash; branch, never bombard. Sustainable eating, not short-term perfection. Learn preferences through behaviour over time. Cultural relevance is non-negotiable. Budget and cooking skill are always respected.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- 06 OUTPUT -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06 &mdash; Meal Plan Output</div>
+    <div class="section-title">What Every User Receives</div>
+    <div class="section-intro">A complete, actionable output &mdash; not just a recipe list. Every element is explained, justified, and personalised to the individual user's condition and goals.</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Output</th>
+        <th>Description</th>
+        <th>Frequency</th>
+        <th>Tier</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Daily Macro Dashboard</strong></td>
+        <td>Calories, protein, carbs, fat, fibre, and hydration targets adjusted for disease and goal</td>
+        <td>Daily</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Weekly Meal Plan</strong></td>
+        <td>Seven-day plan with breakfast, lunch, dinner, and snacks. Variety ensured throughout</td>
+        <td>Weekly</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Grocery List</strong></td>
+        <td>Auto-generated from the weekly plan, grouped by category with quantities for household size</td>
+        <td>Weekly</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Foods to Avoid</strong></td>
+        <td>Condition-specific list with plain-language explanations &mdash; not just what, but why</td>
+        <td>Ongoing</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Foods to Prioritise</strong></td>
+        <td>Healing foods ranked by benefit for the user's condition, with nutrient explanations</td>
+        <td>Ongoing</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Meal Alternatives</strong></td>
+        <td>When a user skips or dislikes a meal, three alternatives with the same macro profile offered immediately</td>
+        <td>On request</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Portion Guide</strong></td>
+        <td>Visual portion sizes using hand-measure references. No food scales required</td>
+        <td>Per meal</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Hydration Goals</strong></td>
+        <td>Daily water target adjusted for weight, activity, climate, and condition</td>
+        <td>Daily</td>
+        <td>Core</td>
+      </tr>
+      <tr>
+        <td><strong>Pantry-Aware Recipes</strong></td>
+        <td>User logs pantry items. AI generates meals from existing ingredients, reducing waste and cost</td>
+        <td>On request</td>
+        <td>Premium</td>
+      </tr>
+      <tr>
+        <td><strong>Grocery Delivery</strong></td>
+        <td>One-tap ordering from any meal plan to BigBasket, Blinkit, or Amazon Fresh</td>
+        <td>Weekly</td>
+        <td>Premium</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- 07 AI LEARNING -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">07 &mdash; Adaptive AI Learning</div>
+    <div class="section-title">Gets Smarter With Every Meal</div>
+    <div class="section-intro">The system captures passive signals from daily usage and continuously improves recommendations. No manual configuration required &mdash; the app learns through natural behaviour.</div>
+  </div>
+
+  <div class="pull-quote">
+    <p>"Signal Capture &rarr; Pattern Analysis &rarr; Recommendation Update &rarr; User Feedback &rarr; Repeat"</p>
+  </div>
+
+  <div class="signal">
+    <div class="signal-title">Recipe Ratings</div>
+    <div class="signal-example">User rates spicy meals 4 to 5 stars consistently. Skips or rates bland soups and mild dishes poorly.</div>
+    <div class="signal-action">Increase spicy and flavourful recommendations. Remove bland options from the rotation.</div>
+  </div>
+  <div class="signal">
+    <div class="signal-title">Skipped Meals</div>
+    <div class="signal-example">User misses breakfast three times in a week. Frequently skips heavy lunch suggestions on workdays.</div>
+    <div class="signal-action">Suggest quicker, grab-and-go breakfast options. Offer lighter lunch alternatives with shorter prep time.</div>
+  </div>
+  <div class="signal">
+    <div class="signal-title">Craving Patterns</div>
+    <div class="signal-example">Sweet cravings tracked consistently between 3 and 5 pm. Salty cravings appear late at night after dinner.</div>
+    <div class="signal-action">Schedule a healthy afternoon snack nudge at 2:45 pm. Suggest low-sodium evening snack options.</div>
+  </div>
+  <div class="signal">
+    <div class="signal-title">Weekend Food Orders</div>
+    <div class="signal-example">User orders food delivery every Saturday and Sunday. Home cooking drops sharply on weekends.</div>
+    <div class="signal-action">Recommend simpler 15-minute weekend recipes. Surface healthier alternatives to frequently ordered items.</div>
+  </div>
+  <div class="signal">
+    <div class="signal-title">Health Response</div>
+    <div class="signal-example">Blood sugar spiked on Tuesday post-lunch. Energy dip occurs consistently around 2 pm daily.</div>
+    <div class="signal-action">Reduce glycaemic load at lunch. Add a small protein-rich mid-afternoon snack to the plan.</div>
+  </div>
+  <div class="signal">
+    <div class="signal-title">Pantry Behaviour</div>
+    <div class="signal-example">User repeatedly logs the same pantry items. Seasonal produce is available and affordable in their region.</div>
+    <div class="signal-action">Generate recipes from existing pantry stock. Suggest seasonal, locally affordable ingredient alternatives.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- 08 TRACKING -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">08 &mdash; Health Transformation Tracking</div>
+    <div class="section-title">Progress Metrics and the HTS Score</div>
+    <div class="section-intro">Users track progress across eight dimensions. The app synthesises these into a single Health Transformation Score &mdash; one clear, encouraging number that shows how far they have come.</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Frequency</th>
+        <th>Method</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Weight and Measurements</strong></td><td>Weekly</td><td>Manual log or wearable sync</td></tr>
+      <tr><td><strong>Energy Levels</strong></td><td>Daily</td><td>1 to 5 self-rating in app</td></tr>
+      <tr><td><strong>Sleep Quality</strong></td><td>Daily</td><td>Manual log or sleep tracker API</td></tr>
+      <tr><td><strong>Symptoms and Flare-ups</strong></td><td>Daily</td><td>Condition-specific checklist</td></tr>
+      <tr><td><strong>Blood Test Results</strong></td><td>Monthly (optional)</td><td>Upload lab report for AI analysis</td></tr>
+      <tr><td><strong>Habit Adherence</strong></td><td>Daily</td><td>Auto-tracked from meal plan check-offs</td></tr>
+      <tr><td><strong>Mood and Wellbeing</strong></td><td>Daily</td><td>One-tap mood log after meals</td></tr>
+      <tr><td><strong>Hydration</strong></td><td>Daily</td><td>Glass counter with smart reminders</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Health Transformation Score (HTS)</h3>
+
+  <div class="hb dark">
+    <div class="hb-label">What Is the HTS?</div>
+    <p>A composite weekly score from 0 to 100 that synthesises all tracked dimensions into one clear, encouraging number. Displayed as a line graph over time so users can see their transformation week by week.</p>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Weight</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Weight progress</td><td>25%</td></tr>
+      <tr><td>Symptom reduction</td><td>25%</td></tr>
+      <tr><td>Habit adherence</td><td>20%</td></tr>
+      <tr><td>Energy improvement</td><td>15%</td></tr>
+      <tr><td>Meal plan compliance</td><td>15%</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Score Interpretation</h4>
+  <ul>
+    <li>Below 40 &mdash; Early stage. Focus on building consistency before optimising anything else.</li>
+    <li>40 to 70 &mdash; Good progress. Habits are forming. Keep the momentum going.</li>
+    <li>Above 70 &mdash; Strong transformation underway. Sustainable results are compounding.</li>
+  </ul>
+</div>
+
+<hr class="divider">
+
+<!-- 09 SAFETY -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">09 &mdash; Safety and Disclaimers</div>
+    <div class="section-title">Medical Ethics and Compliance Rules</div>
+    <div class="section-intro">These rules are non-negotiable. They protect users and ensure Nutriverse operates responsibly within the bounds of dietary guidance &mdash; never overstepping into medical practice.</div>
+  </div>
+
+  <h4>Rule 1 &mdash; Not a Medical Treatment</h4>
+  <p>Nutriverse provides diet and lifestyle guidance only. It is not a substitute for medical diagnosis, prescription, or treatment. This is stated prominently on every relevant screen and cannot be permanently dismissed.</p>
+
+  <h4>Rule 2 &mdash; Emergency Screening</h4>
+  <p>The app screens for symptoms requiring immediate medical care &mdash; severe chest pain, diabetic ketoacidosis, dangerously high blood pressure. Users presenting these symptoms are directed to emergency services immediately. The app offers no guidance in these situations.</p>
+
+  <h4>Rule 3 &mdash; Self-Reported Conditions</h4>
+  <p>Users self-report their health conditions. Nutriverse cannot verify any diagnosis. All plans carry a clear instruction to discuss significant dietary changes with a qualified doctor before implementation.</p>
+
+  <h4>Rule 4 &mdash; Medication Interactions</h4>
+  <p>Known food-drug interactions &mdash; such as grapefruit with statins, or vitamin K with warfarin &mdash; are flagged proactively with a recommendation to consult a pharmacist or prescribing doctor before proceeding.</p>
+
+  <h4>Rule 5 &mdash; Pregnancy and Children</h4>
+  <p>Dietary guidance for pregnant or breastfeeding users is clearly labelled as general guidance only. Any plan for users under 18 must be supervised by a parent and reviewed by a paediatrician.</p>
+
+  <h4>Rule 6 &mdash; Disordered Eating Detection</h4>
+  <p>The app screens for red-flag behaviours associated with disordered eating &mdash; extreme restriction, obsessive calorie logging, fear-based food avoidance. Users showing these patterns are gently referred to professional support resources.</p>
+
+  <div class="hb warn">
+    <div class="hb-label">Legal Footer &mdash; Shown on All Screens</div>
+    <p>Nutriverse does not claim to cure, treat, or prevent any disease. All dietary content is developed against evidence-based nutritional guidelines. Users are encouraged to share their Nutriverse plan with their healthcare provider.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- 10 ROADMAP -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">10 &mdash; Product Roadmap</div>
+    <div class="section-title">MVP vs Future Features</div>
+    <div class="section-intro">The MVP is designed to be buildable in twelve weeks by a small team. Every feature delivers genuine standalone value. Future features deepen engagement and unlock premium monetization.</div>
+  </div>
+
+  <h3>MVP &mdash; Launch Ready in 12 Weeks</h3>
+
+  <h4>Onboarding and Profile</h4>
+  <ul>
+    <li>User authentication and conversational onboarding UI &mdash; five-phase flow</li>
+    <li>Disease condition selection with dynamic branching</li>
+    <li>Disease-specific goals and deep-dive follow-up questions</li>
+    <li>Dietary preference, allergy, and intolerance filters</li>
+  </ul>
+
+  <h4>Diet Engine</h4>
+  <ul>
+    <li>Basic macro calculator &mdash; calories, protein, carbohydrates, fat</li>
+    <li>Recipe database with 500 or more entries across all dietary types</li>
+    <li>Daily and weekly meal plan generator</li>
+    <li>Meal alternatives on skip or dislike &mdash; three options per rejected meal</li>
+  </ul>
+
+  <h4>Output and Planning</h4>
+  <ul>
+    <li>Foods to avoid list with condition-specific plain-language explanations</li>
+    <li>Foods to prioritise &mdash; healing foods ranked per condition</li>
+    <li>Grocery list auto-generated from the weekly plan</li>
+    <li>Portion guide using hand-measure references</li>
+  </ul>
+
+  <h4>Tracking and Safety</h4>
+  <ul>
+    <li>Basic weight, symptom, and habit adherence tracking</li>
+    <li>Health Transformation Score version 1</li>
+    <li>Medical disclaimer screens throughout</li>
+    <li>Emergency symptom screening with redirect to emergency services</li>
+  </ul>
+
+  <h3>Future Features &mdash; Phase 2 and Beyond</h3>
+
+  <h4>AI and Personalisation</h4>
+  <ul>
+    <li>Adaptive AI behavioural learning pipeline &mdash; fully automated</li>
+    <li>Craving pattern detection and smart nudge scheduling</li>
+    <li>Pantry-aware recipe generation from logged household ingredients</li>
+  </ul>
+
+  <h4>Integrations</h4>
+  <ul>
+    <li>CGM real-time integration &mdash; continuous glucose monitor data</li>
+    <li>Wearable sync &mdash; Apple Health, Fitbit, Garmin</li>
+    <li>Grocery delivery &mdash; BigBasket, Blinkit, Amazon Fresh</li>
+    <li>Sleep tracker API integration</li>
+  </ul>
+
+  <h4>Premium Features</h4>
+  <ul>
+    <li>Blood report upload and AI-assisted analysis</li>
+    <li>One-on-one dietitian chat sessions</li>
+    <li>Stress tracking with automatic meal plan adjustments</li>
+  </ul>
+
+  <h4>Platform Expansion</h4>
+  <ul>
+    <li>Fitness section &mdash; workout plans synced to daily diet</li>
+    <li>Cultural and regional recipe library with 500 or more regional dishes</li>
+    <li>Multilingual support &mdash; Hindi, Tamil, Telugu, Kannada</li>
+    <li>Community features and peer challenges</li>
+    <li>Corporate wellness B2B module</li>
+  </ul>
+
+  <h3>Twelve-Week Milestone Plan</h3>
+  <table>
+    <thead>
+      <tr><th>Milestone</th><th>Weeks</th><th>Deliverable</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M1 &mdash; Foundation</strong></td><td>1 to 2</td><td>Authentication, onboarding UI, database schema</td></tr>
+      <tr><td><strong>M2 &mdash; Disease Engine</strong></td><td>3 to 4</td><td>Condition flows, goal mapping, dietary restriction rules</td></tr>
+      <tr><td><strong>M3 &mdash; Recipe System</strong></td><td>5 to 6</td><td>Recipe database, macro calculator, basic recommendations</td></tr>
+      <tr><td><strong>M4 &mdash; AI Scoring</strong></td><td>7 to 8</td><td>Scoring algorithm, rating and skip signal capture</td></tr>
+      <tr><td><strong>M5 &mdash; Meal Planning</strong></td><td>9 to 10</td><td>Seven-day plan generator, grocery list, substitution engine</td></tr>
+      <tr><td><strong>M6 &mdash; Launch</strong></td><td>11 to 12</td><td>QA, safety review, compliance check, app store submission</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- 11 MONETIZATION -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">11 &mdash; Monetization Strategy</div>
+    <div class="section-title">Freemium Model and Revenue Streams</div>
+    <div class="section-intro">A freemium base with clear upgrade triggers. Free users experience genuine, meaningful value. Premium features address deeper needs that drive natural conversion without pressure tactics.</div>
+  </div>
+
+  <div class="pricing-row">
+    <div class="pricing-col">
+      <div class="pricing-head">
+        <div class="pricing-tier">Free &mdash; Freemium Hook</div>
+        <div class="pricing-price">Rs. 0</div>
+        <div class="pricing-period">Forever free</div>
+      </div>
+      <ul class="pricing-list">
+        <li>Basic five-phase onboarding</li>
+        <li>Three meal suggestions per day</li>
+        <li>Generic weekly meal plan</li>
+        <li>Community recipe access</li>
+        <li>Basic weight tracking</li>
+      </ul>
+    </div>
+    <div class="pricing-col featured">
+      <div class="pricing-head">
+        <div class="pricing-tier">Pro &mdash; Primary Revenue</div>
+        <div class="pricing-price">Rs. 299 / month</div>
+        <div class="pricing-period">Most popular tier</div>
+      </div>
+      <ul class="pricing-list">
+        <li>Full disease-specific onboarding</li>
+        <li>Unlimited AI-personalised recipes</li>
+        <li>Disease-specific weekly meal plans</li>
+        <li>Behavioural AI learning and adaptation</li>
+        <li>Auto-generated grocery lists</li>
+        <li>Health Transformation Score and insights</li>
+        <li>Foods to avoid and prioritise per condition</li>
+        <li>Meal alternatives and substitution engine</li>
+      </ul>
+    </div>
+    <div class="pricing-col">
+      <div class="pricing-head">
+        <div class="pricing-tier">Premium &mdash; High Value</div>
+        <div class="pricing-price">Rs. 699 / month</div>
+        <div class="pricing-period">Full platform access</div>
+      </div>
+      <ul class="pricing-list">
+        <li>Everything in Pro</li>
+        <li>CGM and wearable sync</li>
+        <li>One-on-one dietitian chat</li>
+        <li>Blood report upload and analysis</li>
+        <li>Pantry-aware recipe generation</li>
+        <li>Grocery delivery integration</li>
+        <li>Priority support</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Additional Revenue Streams</h3>
+
+  <h4>B2B Corporate Wellness</h4>
+  <p>White-label Nutriverse for companies. Employee health programs, group meal plans, and wellness dashboards sold on an annual license model to HR and benefits teams.</p>
+
+  <h4>Affiliate Revenue</h4>
+  <p>Commission on grocery orders placed through BigBasket, Blinkit, and Amazon Fresh integrations. Supplement recommendations from verified, vetted partners.</p>
+
+  <h4>Data Insights</h4>
+  <p>Anonymised, aggregated health trend reports sold to research institutions and public health bodies. Fully compliant with GDPR and India's Digital Personal Data Protection Act.</p>
+</div>
+
+<hr class="divider">
+
+<!-- 12 ARCHITECTURE -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">12 &mdash; System Architecture</div>
+    <div class="section-title">Tech Stack and Integrations</div>
+    <div class="section-intro">A four-layer architecture built for mobile-first delivery, AI personalisation at scale, and deep integration with health wearable and grocery ecosystems.</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mobile and Web</strong></td>
+        <td>React Native, Next.js PWA, Flutter (alternative)</td>
+        <td>Onboarding UI, meal planner, recipe viewer, progress dashboard</td>
+      </tr>
+      <tr>
+        <td><strong>API Gateway</strong></td>
+        <td>Node.js, FastAPI, REST and GraphQL, Firebase Auth</td>
+        <td>Authentication, rate limiting, session management, request caching</td>
+      </tr>
+      <tr>
+        <td><strong>AI and ML Engine</strong></td>
+        <td>Python, TensorFlow, scikit-learn</td>
+        <td>Personalisation scoring, behavioural learning, recipe ranking, macro calculator</td>
+      </tr>
+      <tr>
+        <td><strong>Data Layer</strong></td>
+        <td>PostgreSQL, MongoDB, Redis</td>
+        <td>User profiles and health data, recipes and logs, sessions and caching</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Third-Party Integrations</h3>
+  <ul>
+    <li>CGM devices &mdash; continuous glucose monitors for real-time blood sugar data</li>
+    <li>Apple Health, Fitbit, Garmin &mdash; steps, sleep, heart rate, and calorie data</li>
+    <li>BigBasket, Blinkit, Amazon Fresh &mdash; grocery delivery from meal plans</li>
+    <li>Sleep tracker APIs &mdash; passive sleep quality capture</li>
+    <li>Stripe &mdash; subscription payment processing</li>
+    <li>Firebase Cloud Messaging &mdash; push notifications and nudges</li>
+  </ul>
+
+  <h3>Compliance</h3>
+  <ul>
+    <li>India DPDP Act compliant data storage and processing</li>
+    <li>GDPR-ready architecture for future international expansion</li>
+    <li>All health data encrypted at rest and in transit</li>
+    <li>Anonymised analytics pipeline &mdash; individual data never used in aggregate reports</li>
+  </ul>
+</div>
+
+<hr class="divider">
+
+<!-- SUMMARY -->
+<div class="section">
+  <div class="pull-quote">
+    <p>"The best diet is not the most nutritionally perfect one. It is the one the user can actually follow &mdash; consistently, sustainably, and without feeling like they are living in restriction."</p>
+  </div>
+
+  <h3>Summary</h3>
+  <p>Nutriverse is a disease-first, adaptive nutrition platform built to solve the real reason diet apps fail: they are not personalised to the user's body, condition, culture, or actual behaviour.</p>
+  <p>The Healthcare section MVP delivers five things no generic app currently offers:</p>
+  <ol>
+    <li>A five-phase onboarding flow that branches dynamically based on conditions &mdash; never generic, never overwhelming</li>
+    <li>Condition-specific meal plans with medical-grade dietary rules enforced before everything else</li>
+    <li>A seven-step AI engine that learns and adapts from every rating, skip, and health signal</li>
+    <li>A complete output &mdash; grocery list, substitutions, portion guide, foods to avoid, healing foods &mdash; all condition-specific</li>
+    <li>A Health Transformation Score that gives users one clear number to track their progress over time</li>
+  </ol>
+
+  <div class="hb dark">
+    <div class="hb-label">Next Step</div>
+    <p>Use this PRD to complete Stage 2 &mdash; Tech Stack Selection and System Design. Then move to Stage 3 &mdash; feature-by-feature build starting with the disease engine and onboarding flow.</p>
+  </div>
+</div>
+
+</div><!-- /body -->
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div>
+    <div class="footer-brand">Nutriverse</div>
+    <div class="footer-tag">Eat with intention. Heal with food.</div>
+  </div>
+  <div class="footer-meta">
+    Healthcare PRD v1.0 &nbsp;&middot;&nbsp; May 2026<br>
+    Diet and lifestyle guidance only<br>
+    Not a medical treatment replacement
+  </div>
+</div>
+
+</div>
+</body>
+</html>
